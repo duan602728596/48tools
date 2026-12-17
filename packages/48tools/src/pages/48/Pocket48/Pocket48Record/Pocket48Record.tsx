@@ -40,6 +40,7 @@ import type { RoomItem } from '@48tools-api/48/jsdelivrCDN';
 import { showSaveDialog } from '../../../../utils/remote/dialog';
 import getRecordVideoDownloadWorker from './RecordVideoDownload.worker/getRecordVideoDownloadWorker';
 import getFFmpegDownloadWorker from '../../../../utils/worker/FFmpegDownload.worker/getFFmpegDownloadWorker';
+import getPocket48M3u8DownloadWorker from './Pocket48M3u8Download.worker/getPocket48M3u8DownloadWorker';
 import Header from '../../../../components/Header/Header';
 import {
   setRecordList,
@@ -304,7 +305,7 @@ function Pocket48Record(props: {}): ReactElement {
 
       let requestIdleID: number | null = null;
       const worker: Worker = isM3u8 && downloadType === 0
-        ? new Worker(new URL('./Pocket48M3u8Download.worker/Pocket48M3u8Download.worker.ts', import.meta.url))
+        ? getPocket48M3u8DownloadWorker()
         : (isM3u8 && downloadType === 1 ? getRecordVideoDownloadWorker : getFFmpegDownloadWorker)();
 
       worker.addEventListener('message', function(workerEvent: MessageEvent<MessageEventData>) {
