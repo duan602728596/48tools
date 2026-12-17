@@ -18,11 +18,11 @@ interface RequestSMSArguments {
  * @param { string } answer - 国外手机号可能会有的验证
  */
 export async function requestSMS({ mobile, area = '86', answer }: RequestSMSArguments): Promise<SMSResult> {
-  const object: Record<string, string> = { mobile, area };
+  const object: Record<string, string | number> = { mobile, area, businessCode: 1, deviceToken: '' };
 
   if (answer) object.answer = answer;
 
-  const res: GotResponse<SMSResult> = await got('https://pocketapi.48.cn/user/api/v1/sms/send2', {
+  const res: GotResponse<SMSResult> = await got('https://pocketapi.48.cn/user/api/v2/sms/send_sms', {
     method: 'POST',
     headers: await createHeaders(),
     responseType: 'json',

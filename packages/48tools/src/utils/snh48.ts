@@ -4,7 +4,7 @@ import type { UserInfoString, UserInfo } from '../functionalComponents/Pocket48L
 
 // app端口袋48ua
 export const engineUserAgent: string = 'SNH48 ENGINE';
-export const appUserAgent: string = 'PocketFans201807/6.0.16 (iPhone; iOS 13.5.1; Scale/2.00)';
+export const appUserAgent: string = 'PocketFans201807/7.1.48 (iPhone; iOS 13.5.1; Scale/2.00)';
 
 /* 随机字符串 */
 function rStr(len: number): string {
@@ -44,8 +44,8 @@ export async function createHeaders(token?: string | undefined, pa?: boolean): P
     appInfo: JSON.stringify({
       vendor: 'apple',
       deviceId: `${ rStr(8) }-${ rStr(4) }-${ rStr(4) }-${ rStr(4) }-${ rStr(12) }`,
-      appVersion: '7.0.4',
-      appBuild: '23011601',
+      appVersion: '7.1.48',
+      appBuild: '26102601',
       osVersion: '16.3.1',
       osType: 'ios',
       deviceName: 'iPhone XR',
